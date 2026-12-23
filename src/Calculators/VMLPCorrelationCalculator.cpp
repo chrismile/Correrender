@@ -863,9 +863,6 @@ void VMLPCorrelationCalculator::loadModelFromFile(const std::string& modelPath) 
     moduleWrapper->networkEncoder = {};
     moduleWrapper->networkDecoder = {};
     moduleWrapper->symmetrizerModule = {};
-#if TCNN_HALF_PRECISION
-    if (hasInputEncoding && !isInputEncodingIdentity) {
-#endif
     loadNetworkVMLP(
             renderer, moduleWrapper->networkEncoder, modelPath, floatFormat,
             moduleWrapper->configEncoder, itNetworkEncoder->second);
